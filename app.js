@@ -1,9 +1,33 @@
 let containerEl = document.getElementById("container");
+let gridSizeInputEl = document.getElementById("gridSize");
+let buildBtnEl = document.getElementById("buildBtn");
+let clearBtnEl = document.getElementById("clearBtn");
+let hintEl = document.getElementById("hint");
 
 function getRandomColor() {
-    return '#' + Math.floor(Math.random() * 16777215).toString(16);
+    return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
 }
+
+function sanitizeSideLength(value) {
+    if (value === null || value === "") {
+        return 16;
+    }
+
+    let sideLength = Number(value);
+    if (isNaN(sideLength)) {
+        return 16;
+    }
+
+    sideLength = Math.floor(sideLength);
+    if (sideLength > 100 || sideLength < 10) {
+        return 16;
+    }
+
+    return sideLength;
+}
+
 function generateGrid(sideLength) {
+    containerEl.innerHTML = "";
 
     for (let i = 0; i < sideLength * sideLength; ++i) {
         //create new div, each div is a square
@@ -21,16 +45,37 @@ function generateGrid(sideLength) {
 
         containerEl.appendChild(cellEl);
     }
+
+    hintEl.textContent = `Grid ready: ${sideLength} x ${sideLength}`;
 }
-let input = prompt("Enter a between 10 and 100");
-const sideLength = Number(input);
-if(isNaN(sideLength) || sideLength == null) {
-    sideLength = 16;
+
+function clearGrid() {
+    let cells = document.querySelectorAll(".cell");
+    cells.forEach(function (cellEl) {
+        cellEl.classList.remove("colored");
+        cellEl.style.backgroundColor = "white";
+    });
+    hintEl.textContent = "Grid cleared.";
 }
-else if(sideLength > 100 || sideLength < 10){
-    sideLength = 16;
+
+function rebuildGridFromInput() {
+    let sideLength = sanitizeSideLength(gridSizeInputEl.value);
+    gridSizeInputEl.value = sideLength;
+    generateGrid(sideLength);
 }
+
+let input = prompt("Enter a number between 10 and 100", "16");
+let sideLength = sanitizeSideLength(input);
+gridSizeInputEl.value = sideLength;
 generateGrid(sideLength);
+
+buildBtnEl.addEventListener("click", rebuildGridFromInput);
+clearBtnEl.addEventListener("click", clearGrid);
+gridSizeInputEl.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") {
+        rebuildGridFromInput();
+    }
+});
 
 
 //when we hover to the element for the first time, it will change color

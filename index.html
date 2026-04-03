@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head> 
+    <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Etch-a-Sketch</title>
         <link href="style.css" rel="stylesheet">
     </head>
     <body>
-        <h1>HELLO</h1>
-        <div id="container">
-            
+        <h1>Etch-a-Sketch</h1>
+
+        <div class="controls">
+            <label for="gridSize">Grid size (10-100):</label>
+            <input id="gridSize" type="number" min="10" max="100" value="16" />
+            <button id="buildBtn" type="button">Build Grid</button>
+            <button id="clearBtn" type="button">Clear</button>
         </div>
-        <h1>THERE</h1>
+
+        <div id="container"></div>
+        <p id="hint">Hover over a square to color it.</p>
+
         <script src="./app.js"></script>
     </body>
 </html>

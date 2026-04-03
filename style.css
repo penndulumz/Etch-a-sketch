@@ -1,3 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 14px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.controls input {
+    width: 72px;
+    padding: 4px;
+}
+
+.controls button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
 #container {
     display: flex;
     flex-wrap: wrap;
@@ -6,8 +35,15 @@
     border-style: solid;
     width: 400px;
     height: 400px;
+    margin: 0 auto;
 }
+
 .cell {
     box-sizing: border-box;
     border: 1px solid black;
+}
+
+#hint {
+    margin-top: 10px;
+    color: #333;
 }
