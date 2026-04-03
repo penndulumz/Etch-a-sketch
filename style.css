@@ -1,0 +1,12 @@
+#container {
+    display: flex;
+    flex-wrap: wrap;
+    border-width: 3px;
+    border-color: black;
+    border-style: solid;
+    width: 400px;
+    height: 400px;
+}
+.cell {
+    box-sizing: border-box;
+}
