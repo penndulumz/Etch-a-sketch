@@ -1,0 +1,36 @@
+! Block YouTube embeds on Google
+www.google.*##iframe[src*="youtube.com/embed/"]
+www.google.*##iframe[src*="youtube-nocookie.com"]
+www.google.*##div[data-hveid] video
+www.google.*##g-video
+
+! Block YouTube embeds on Google Docs
+docs.google.*##iframe[src*="youtube.com/embed/"]
+docs.google.*##iframe[src*="youtube-nocookie.com"]
+
+! Block YouTube embeds on Canva
+www.canva.com##iframe[src*="youtube.com"]
+www.canva.com##iframe[src*="youtube-nocookie.com"]
+www.canva.com##video
+
+! Block YouTube embeds on DuckDuckGo
+duckduckgo.com##iframe[src*="youtube.com/embed/"]
+duckduckgo.com##div[data-testid="video-result"]
+duckduckgo.com##video
+duckduckgo.com##.videowrapper
+duckduckgo.com##iframe[src*="youtube-nocookie.com"]
+duckduckgo.com##.js-video-anywhere-frame
+
+! Block YouTube embeds on Bing
+www.bing.com##iframe[src*="youtube.com/embed/"]
+www.bing.com##iframe[src*="youtube-nocookie.com"]
+www.bing.com##.mc_vtvc, .mc_vtvc_meta
+www.bing.com##video
+
+! Block YouTube embeds on Brave Search
+search.brave.com##iframe[src*="youtube.com/embed/"]
+search.brave.com##video
+
+! Notion
+www.notion.so##iframe[src*="youtube.com"]
+www.notion.so##iframe[src*="youtube-nocookie.com"]
